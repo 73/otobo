@@ -63,6 +63,7 @@ use FindBin qw($Bin);
 use lib "$Bin/../..";
 use lib "$Bin/../../Kernel/cpan-lib";
 use lib "$Bin/../../Custom";
+use lib "$Bin/../../dancer2/OTOBO::Htmx::App/lib";
 
 ## nofilter(TidyAll::Plugin::OTOBO::Perl::Require)
 ## nofilter(TidyAll::Plugin::OTOBO::Perl::SyntaxCheck)
@@ -89,6 +90,7 @@ use Kernel::Config;                                             # assure that Ke
 use Kernel::System::ModuleRefresh ();                           # based on Module::Refresh
 use Kernel::System::ObjectManager ();
 use Kernel::System::Web::App      ();
+use OTOBO::Htmx::App              ();
 
 # Preload Net::DNS if it is installed. It is important to preload Net::DNS because otherwise loading
 #   could take more than 30 seconds.
@@ -620,6 +622,9 @@ my $OTOBOApp = builder {
     # the following interfaces can be deactivated in the SysConfig
     mount '/customer.pl' => $CheckCustomerInterfaceApp;
     mount '/public.pl'   => $CheckPublicInterfaceApp;
+
+    # endpoints for htmx
+    mount '/htmx' => OTOBO::Htmx::App->to_app;
 
     # redirect to Frontend::DefaultInterface when in doubt
     mount '/' => $RedirectOtoboApp;
