@@ -39,8 +39,7 @@ Core.Agent.Admin.DynamicFieldDB = (function (TargetNS) {
 
         var IdentifierKey,
             IdentifierValue,
-            ElementUpdated,
-            sorted;
+            ElementUpdated;
 
         // get the number of the selector id and
         // use it as the select key
@@ -79,11 +78,7 @@ Core.Agent.Admin.DynamicFieldDB = (function (TargetNS) {
             $("#Identifier option[value='" + IdentifierKey + "']").remove();
         }
 
-        // sort the identifier dropdown menu by text
-        sorted = $.makeArray($("#Identifier option")).sort(function(a, b) {
-            return (($(a).text() > $(b).text()) ? 1 : -1);
-        });
-        $("#Identifier").empty().append(sorted).trigger('redraw.InputField').trigger('change');
+        $('#Identifier').trigger('redraw.InputField');
 
         return false;
     };
