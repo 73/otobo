@@ -3346,7 +3346,6 @@ sub _GetIntegratedPackages {
             1 => [
                 'ExtendedArticleEdit',
                 'ImportExportTicket',    # integrated when ImportExport console commands were added
-                'PostMasterFilterValidState',
                 'RestorePendingInformation',
             ],
         }
